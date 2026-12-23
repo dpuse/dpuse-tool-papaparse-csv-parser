@@ -5,6 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![CI](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/actions/workflows/ci.yml/badge.svg)](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/actions/workflows/codeql.yml/badge.svg)](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/security/code-scanning)
+![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdpuse%2Fdpuse-tool-papaparse-csv-parser%2Fmain%2Fcode-health-reports%2Fvitest%2Fbadge.json)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dpuse_dpuse-tool-papaparse-csv-parser&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dpuse_dpuse-tool-papaparse-csv-parser)
 [![DPUse version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.dpuse.app%2Fconfigs%2Fdpuse-tool-papaparse-csv-parser&query=%24.data.version&prefix=v&label=DPUse&color=blue)](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/releases/latest)
 
