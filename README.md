@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![CI](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/actions/workflows/ci.yml/badge.svg)](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/actions/workflows/codeql.yml/badge.svg)](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/security/code-scanning)
-![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdpuse%2Fdpuse-tool-papaparse-csv-parser%2Fmain%2Fcode-health-reports%2Fvitest%2Fbadge.json)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dpuse_dpuse-tool-papaparse-csv-parser&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dpuse_dpuse-tool-papaparse-csv-parser)
 [![DPUse version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.dpuse.app%2Fconfigs%2Fdpuse-tool-papaparse-csv-parser&query=%24.data.version&prefix=v&label=DPUse&color=blue)](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/releases/latest)
 
 ...
@@ -56,19 +56,19 @@ Every release is listed on the [Releases](https://github.com/dpuse/dpuse-tool-pa
 
 License data is updated each time `npm run document` is run, using [CycloneDX](https://github.com/CycloneDX/cyclonedx-node-npm). The following table lists every package whose code, styles or assets are included in this project's build, as recorded by the build itself. Modules loaded at run time are not included; each documents its own. These dependencies have been checked and confirmed to use MIT, all of which allow commercial use. All are used as published. Where the build has to adjust a dependency so it can be bundled, the adjustment only affects how its files are located and loaded, never what the code does. Developers cloning this repository should independently verify development dependencies.
 
-| Dependency                                                   | Version | License(s) | Document                                                                                                                               |
-| :----------------------------------------------------------- | :-----: | :--------- | :------------------------------------------------------------------------------------------------------------------------------------- |
-| [@dpuse/dpuse-shared](https://github.com/dpuse/dpuse-shared) | 1.0.287 | MIT        | [LICENSE](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/blob/main/licenses/downloads/@dpuse/dpuse-shared@1.0.287-LICENSE.txt) |
-| [csv-parse](https://github.com/adaltas/node-csv)             |  7.0.3  | MIT        | [LICENSE](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/blob/main/licenses/downloads/csv-parse@7.0.3-LICENSE.txt)             |
+| Dependency                                                   | Version | License(s) | Document                                                                                                                                 |
+| :----------------------------------------------------------- | :-----: | :--------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
+| [@dpuse/dpuse-shared](https://github.com/dpuse/dpuse-shared) | 1.0.288 | MIT        | [LICENSE](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/blob/main/licenses/downloads/@dpuse/dpuse-shared@1.0.288-LICENSE.txt) |
+| [papaparse](https://github.com/mholt/PapaParse)              |  5.7.2  | MIT        | [LICENSE](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/blob/main/licenses/downloads/papaparse@5.7.2-LICENSE.txt)             |
 | [valibot](https://github.com/open-circle/valibot)            |  1.6.0  | MIT        | [LICENSE](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/blob/main/licenses/downloads/valibot@1.6.0-LICENSE.txt)               |
 
 ### Dependency Tree
 
 The dependency tree below shows how each package in the table above is reached — direct and transitive — along with its installed version, release date, and update status. A package that does not ship itself, such as one whose parts are bundled separately, is left out and what ships beneath it is shown in its place. Packages flagged ❗ have a newer version available; ⚠️ indicates a package that hasn't been updated in the last 6 months or longer. Neither flag necessarily indicates a problem: we let new releases stabilise before upgrading, and some packages are mature and stable (have limited or no dependencies), so they require no active development.
 
-- **[@dpuse/dpuse-shared](https://github.com/dpuse/dpuse-shared)** 1.0.287 — this month: 2026-12-21
+- **[@dpuse/dpuse-shared](https://github.com/dpuse/dpuse-shared)** 1.0.288 — this month: 2026-12-23
     - **[valibot](https://github.com/open-circle/valibot)** 1.6.0 — this month: 2026-12-04
-- **[csv-parse](https://github.com/adaltas/node-csv)** 7.0.3 — 2 mths ago: 2026-09-25
+- **[papaparse](https://github.com/mholt/PapaParse)** 5.7.2 — this month: 2026-12-14
 
 <!-- DEPENDENCY_LICENSES_END -->
 
@@ -80,13 +80,13 @@ This report is updated with each release, from the bundle the release builds, us
 
 _Note: Sonda's Vite reports currently exclude CSS files, since Vite does not generate source maps for CSS._
 
-| Chunk/Module/File                                                     | Composition                                                                                     |
-| :-------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------- |
-| **dist/dpuse-tool-papaparse-csv-parser.es.js**                          | 136.9&nbsp;kB&nbsp;·&nbsp;gzip&nbsp;33.1&nbsp;kB&nbsp;·&nbsp;100.0%&nbsp;of&nbsp;the&nbsp;build |
-| &nbsp;&nbsp;&nbsp;&nbsp;csv-parse → dist/esm/index.js                 | `██████████████░░░░░░`&nbsp;72.2%&nbsp;·&nbsp;98.9&nbsp;kB                                      |
-| &nbsp;&nbsp;&nbsp;&nbsp;@dpuse/dpuse-shared → dist/dpuse-shared.es.js | `████░░░░░░░░░░░░░░░░`&nbsp;18.7%&nbsp;·&nbsp;25.6&nbsp;kB                                      |
-| &nbsp;&nbsp;&nbsp;&nbsp;src → index.ts                                | `█░░░░░░░░░░░░░░░░░░░`&nbsp;3.2%&nbsp;·&nbsp;4.4&nbsp;kB                                        |
-| &nbsp;&nbsp;&nbsp;&nbsp;(bundler output, whitespace & JSON)           | `█░░░░░░░░░░░░░░░░░░░`&nbsp;5.9%&nbsp;·&nbsp;8.1&nbsp;kB                                        |
+| Chunk/Module/File                                                     | Composition                                                                                    |
+| :-------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------- |
+| **dist/dpuse-tool-papaparse-csv-parser.es.js**                        | 56.5&nbsp;kB&nbsp;·&nbsp;gzip&nbsp;14.8&nbsp;kB&nbsp;·&nbsp;100.0%&nbsp;of&nbsp;the&nbsp;build |
+| &nbsp;&nbsp;&nbsp;&nbsp;@dpuse/dpuse-shared → dist/dpuse-shared.es.js | `█████████░░░░░░░░░░░`&nbsp;45.2%&nbsp;·&nbsp;25.5&nbsp;kB                                     |
+| &nbsp;&nbsp;&nbsp;&nbsp;papaparse → papaparse.min.js                  | `████████░░░░░░░░░░░░`&nbsp;38.5%&nbsp;·&nbsp;21.7&nbsp;kB                                     |
+| &nbsp;&nbsp;&nbsp;&nbsp;src → index.ts                                | `█░░░░░░░░░░░░░░░░░░░`&nbsp;6.1%&nbsp;·&nbsp;3.4&nbsp;kB                                       |
+| &nbsp;&nbsp;&nbsp;&nbsp;(bundler output, whitespace & JSON)           | `██░░░░░░░░░░░░░░░░░░`&nbsp;10.3%&nbsp;·&nbsp;5.8&nbsp;kB                                      |
 
 Bars show each row's share of its output file.
 
@@ -102,35 +102,35 @@ This section is updated each time `npm run document` is run. Settings come from 
 
 ### Testing
 
-| Check                | Status | What it does                                                                                                                                                                                           |
-| :------------------- | :----- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Check                | Status | What it does                                                                                                                                                                                             |
+| :------------------- | :----- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Unit tests           | ✅ On  | [Vitest](https://vitest.dev) runs the unit tests. Part of the [CI workflow](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/actions/workflows/ci.yml) on every push and pull request to `main`. |
-| Property-based tests | ❌ Off | [fast-check](https://fast-check.dev) runs many random inputs per test to find edge cases, alongside the unit tests.                                                                                    |
-| Test coverage        | ✅ On  | [Vitest's V8 coverage](https://vitest.dev/guide/coverage) measures the share of source lines the unit tests run.                                                                                       |
+| Property-based tests | ❌ Off | [fast-check](https://fast-check.dev) runs many random inputs per test to find edge cases, alongside the unit tests.                                                                                      |
+| Test coverage        | ✅ On  | [Vitest's V8 coverage](https://vitest.dev/guide/coverage) measures the share of source lines the unit tests run.                                                                                         |
 
 ### Code Quality
 
-| Check         | Status | What it does                                                                                                                                                                                                                                                                                                                   |
-| :------------ | :----- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Check         | Status | What it does                                                                                                                                                                                                                                                                                                                     |
+| :------------ | :----- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Linting       | ✅ On  | [ESLint](https://eslint.org) checks the code for errors and style problems, and the [TypeScript](https://www.typescriptlang.org/) compiler type-checks the whole project. Part of the [CI workflow](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/actions/workflows/ci.yml) on every push and pull request to `main`. |
-| Code analysis | ❌ Off | [SonarCloud](https://sonarcloud.io) checks every push for bugs, code smells and vulnerabilities.                                                                                                                                                                                                                               |
+| Code analysis | ✅ On  | [SonarCloud](https://sonarcloud.io) checks every push for bugs, code smells and vulnerabilities.                                                                                                                                                                                                                                 |
 
 ### Security Analysis
 
 | Check           | Status | What it does                                                                                                                                                                                                      |
 | :-------------- | :----- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Push protection | ✅ On  | [GitHub push protection](https://docs.github.com/en/code-security/secret-scanning/push-protection-for-repositories-and-organizations) blocks pushes that contain credentials.                                     |
+| Push protection | ❌ Off | [GitHub push protection](https://docs.github.com/en/code-security/secret-scanning/push-protection-for-repositories-and-organizations) blocks pushes that contain credentials.                                     |
 | Static analysis | ✅ On  | [GitHub CodeQL](https://codeql.github.com) scans GitHub Actions and JavaScript/TypeScript for security vulnerabilities, using the extended security queries, on every push and pull request to `main` and weekly. |
-| Secret scanning | ✅ On  | [GitHub secret scanning](https://docs.github.com/en/code-security/secret-scanning) detects credentials, such as API keys and tokens, committed to the repository.                                                 |
+| Secret scanning | ❌ Off | [GitHub secret scanning](https://docs.github.com/en/code-security/secret-scanning) detects credentials, such as API keys and tokens, committed to the repository.                                                 |
 
 ### Dependencies
 
-| Check               | Status | What it does                                                                                                                                                                                                                                                                                                                         |
-| :------------------ | :----- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Check               | Status | What it does                                                                                                                                                                                                                                                                                                                           |
+| :------------------ | :----- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Vulnerability audit | ✅ On  | [npm audit](https://docs.npmjs.com/cli/commands/npm-audit) fails when a shipped dependency has any known vulnerability, or a development dependency has a high or critical one. Part of the [CI workflow](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/actions/workflows/ci.yml) on every push and pull request to `main`. |
-| Supply chain risk   | ✅ On  | [Socket.dev](https://socket.dev) flags malicious packages, typosquatting and suspicious behaviour that may not yet have a CVE.                                                                                                                                                                                                       |
-| Security alerts     | ✅ On  | [GitHub Dependabot](https://docs.github.com/en/code-security/dependabot) alerts when a dependency has a known vulnerability, using the GitHub Advisory Database.                                                                                                                                                                     |
-| Dependency updates  | ❌ Off | [GitHub Dependabot](https://docs.github.com/en/code-security/dependabot) can open pull requests for new and vulnerable dependency versions. Dependencies are updated by hand with `npm run check` instead.                                                                                                                           |
+| Supply chain risk   | ✅ On  | [Socket.dev](https://socket.dev) flags malicious packages, typosquatting and suspicious behaviour that may not yet have a CVE.                                                                                                                                                                                                         |
+| Security alerts     | ❌ Off | [GitHub Dependabot](https://docs.github.com/en/code-security/dependabot) alerts when a dependency has a known vulnerability, using the GitHub Advisory Database.                                                                                                                                                                       |
+| Dependency updates  | ❌ Off | [GitHub Dependabot](https://docs.github.com/en/code-security/dependabot) can open pull requests for new and vulnerable dependency versions. Dependencies are updated by hand with `npm run check` instead.                                                                                                                             |
 
 ### OpenSSF 🚧
 
@@ -140,7 +140,7 @@ This project is working towards the [OpenSSF Best Practices](https://www.bestpra
 
 ### Reporting Vulnerabilities
 
-Please do not open public GitHub issues for security vulnerabilities. Use [GitHub private vulnerability reporting](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/security/advisories/new) instead. See [SECURITY.md](./SECURITY.md) for the full disclosure policy, contact details, and expected response times.
+Please do not open public GitHub issues for security vulnerabilities. See [SECURITY.md](./SECURITY.md) for how to report one privately, the full disclosure policy, and expected response times.
 
 <!-- QUALITY_SECURITY_END -->
 

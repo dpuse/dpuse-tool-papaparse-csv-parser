@@ -1,0 +1,23 @@
+{
+    "@dpuse/dpuse-shared@1.0.288": {
+        "licenses": "MIT",
+        "repository": "https://github.com/dpuse/dpuse-shared",
+        "publisher": "Jonathan Terrell",
+        "path": "node_modules/@dpuse/dpuse-shared",
+        "licenseFile": "downloads/@dpuse/dpuse-shared@1.0.288-LICENSE.txt"
+    },
+    "papaparse@5.7.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/mholt/PapaParse",
+        "publisher": "Matthew Holt",
+        "path": "node_modules/papaparse",
+        "licenseFile": "downloads/papaparse@5.7.2-LICENSE.txt"
+    },
+    "valibot@1.6.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/open-circle/valibot",
+        "publisher": "Fabian Hiller",
+        "path": "node_modules/valibot",
+        "licenseFile": "downloads/valibot@1.6.0-LICENSE.txt"
+    }
+}
