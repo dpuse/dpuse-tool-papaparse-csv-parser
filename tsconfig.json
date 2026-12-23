@@ -1,0 +1,27 @@
+{
+    "compilerOptions": {
+        "allowJs": true,
+        "declaration": true,
+        "esModuleInterop": true,
+        "exactOptionalPropertyTypes": true,
+        "incremental": true,
+        "isolatedModules": true,
+        "lib": ["DOM", "ES2025", "ESNext.Array"],
+        "module": "ESNext",
+        "moduleDetection": "force",
+        "moduleResolution": "bundler",
+        "noImplicitOverride": true,
+        "noPropertyAccessFromIndexSignature": true,
+        "noUncheckedIndexedAccess": true,
+        "outDir": "dist",
+        "paths": { "~/*": ["./*"], "@/*": ["./src/*"] },
+        "resolveJsonModule": true,
+        "skipLibCheck": true,
+        "sourceMap": true,
+        "strict": true,
+        "target": "ES2025",
+        "tsBuildInfoFile": "./node_modules/.cache/tsconfig.tsbuildinfo",
+        "types": ["trusted-types"]
+    },
+    "include": ["eslint.config.js", "eslint.config.*.js", "src/**/*.ts", "tests/**/*.ts", "vite.config.*", "vitest.config.*"]
+}

@@ -1,0 +1,113 @@
+{
+  "metadata": {
+    "version": "0.14.0",
+    "generatedAt": "2026-12-23T14:37:22.082Z",
+    "integration": "vite",
+    "sources": false,
+    "gzip": true,
+    "brotli": false
+  },
+  "resources": [
+    {
+      "kind": "sourcemap",
+      "name": "[unassigned]",
+      "type": "other",
+      "format": "other",
+      "uncompressed": 0,
+      "parent": null
+    },
+    {
+      "kind": "chunk",
+      "name": "[unassigned]",
+      "type": "other",
+      "format": "other",
+      "uncompressed": 5930,
+      "gzip": 610,
+      "brotli": 0,
+      "parent": "dist/dpuse-tool-papaparse-csv-parser.es.js"
+    },
+    {
+      "kind": "asset",
+      "name": "dist/dpuse-tool-papaparse-csv-parser.es.js",
+      "type": "script",
+      "uncompressed": 57847,
+      "gzip": 15156,
+      "brotli": 0
+    },
+    {
+      "kind": "filesystem",
+      "name": "node_modules/@dpuse/dpuse-shared/dist/dpuse-shared.es.js",
+      "type": "script",
+      "format": "esm",
+      "uncompressed": 81062
+    },
+    {
+      "kind": "chunk",
+      "name": "node_modules/@dpuse/dpuse-shared/dist/dpuse-shared.es.js",
+      "type": "script",
+      "format": "esm",
+      "uncompressed": 26154,
+      "gzip": 5747,
+      "brotli": 0,
+      "parent": "dist/dpuse-tool-papaparse-csv-parser.es.js"
+    },
+    {
+      "kind": "filesystem",
+      "name": "node_modules/papaparse/papaparse.min.js",
+      "type": "script",
+      "format": "cjs",
+      "uncompressed": 19025
+    },
+    {
+      "kind": "chunk",
+      "name": "node_modules/papaparse/papaparse.min.js",
+      "type": "script",
+      "format": "cjs",
+      "uncompressed": 22250,
+      "gzip": 7180,
+      "brotli": 0,
+      "parent": "dist/dpuse-tool-papaparse-csv-parser.es.js"
+    },
+    {
+      "kind": "filesystem",
+      "name": "src/index.ts",
+      "type": "script",
+      "format": "esm",
+      "uncompressed": 7859
+    },
+    {
+      "kind": "chunk",
+      "name": "src/index.ts",
+      "type": "script",
+      "format": "esm",
+      "uncompressed": 3513,
+      "gzip": 1619,
+      "brotli": 0,
+      "parent": "dist/dpuse-tool-papaparse-csv-parser.es.js"
+    }
+  ],
+  "connections": [
+    {
+      "kind": "entrypoint",
+      "source": "dist/dpuse-tool-papaparse-csv-parser.es.js",
+      "target": "src/index.ts",
+      "original": null
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "@dpuse/dpuse-shared",
+      "paths": [
+        "node_modules/@dpuse/dpuse-shared"
+      ]
+    },
+    {
+      "name": "papaparse",
+      "paths": [
+        "node_modules/papaparse"
+      ]
+    }
+  ],
+  "issues": [],
+  "sourcemaps": []
+}

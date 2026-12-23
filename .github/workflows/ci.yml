@@ -1,0 +1,105 @@
+name: CI
+
+on:
+    push:
+        branches: ['main']
+    pull_request:
+        branches: ['main']
+
+permissions:
+    contents: read
+
+jobs:
+    ci:
+        name: Lint, test & audit
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout
+              uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+            # TODO: When the Node version below ships with npm 12, keep only the later 'Setup Node with npm cache' step, renamed
+            # 'Setup Node', and remove this step and 'Setup npm'. Until then Node is set up twice: first with caching off, because
+            # setup-node checks the cache with the npm bundled with Node (11), which 'devEngines' in package.json rejects. Caching
+            # must be switched off explicitly, as setup-node turns it on by itself when package.json names a package manager.
+            - name: Setup Node
+              uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+              with:
+                  node-version: 26
+                  package-manager-cache: false
+
+            # Replaces the bundled npm with npm 12, unpacked from a download checked against a pinned hash. Not installed with
+            # 'npm install -g', which OpenSSF Scorecard always counts as unpinned. Runs in the temp folder to keep the download
+            # out of the checkout. When changing the version, update the URL and take the new hash from:
+            #   npm view npm@<version> dist.integrity | base64 -d | xxd -p | tr -d '\n'
+            - name: Setup npm
+              run: |
+                  curl --proto '=https' --retry 3 --retry-all-errors -fsSLo npm.tgz https://registry.npmjs.org/npm/-/npm-12.1.0.tgz
+                  echo "17286eeb6a4dc7bd180acff9f9d1262504c556648ac2fa39080d2abc19060d1a686f8d8c27a1b6450dad77178a3389d89c8643aa4600c4482ab687a39fd406b5  npm.tgz" | sha512sum -c -
+                  npm_directory="$(dirname "$(dirname "$(command -v node)")")/lib/node_modules/npm"
+                  rm -rf "$npm_directory" && mkdir "$npm_directory"
+                  tar -xzf npm.tgz -C "$npm_directory" --strip-components=1
+                  npm --version
+              working-directory: ${{ runner.temp }}
+
+            # The same Node again, now with npm 12, so the npm cache can be used.
+            - name: Setup Node with npm cache
+              uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+              with:
+                  node-version: 26
+                  cache: npm
+
+            # Only in projects with Rust code. Unpacked from a download checked against a pinned hash, as npm is above. Rust
+            # itself needs no step: the runner's 'rustup' installs the version 'rust-toolchain.toml' names on the first build.
+            # When changing the version, update the URL and take the new hash from the release's list of files on GitHub.
+            - name: Setup wasm-pack
+              if: hashFiles('rust/Cargo.toml') != ''
+              run: |
+                  curl --proto '=https' --retry 3 --retry-all-errors -fsSLo wasm-pack.tgz https://github.com/wasm-bindgen/wasm-pack/releases/download/v0.15.0/wasm-pack-v0.15.0-x86_64-unknown-linux-musl.tar.gz
+                  echo "c09f971ecaed9a2efc80fdcea7a00ef6b53c7fadc8c57d1f61b53a6aa66b668a  wasm-pack.tgz" | sha256sum -c -
+                  tar -xzf wasm-pack.tgz -C "$HOME/.cargo/bin" --strip-components=1 wasm-pack-v0.15.0-x86_64-unknown-linux-musl/wasm-pack
+                  wasm-pack --version
+              working-directory: ${{ runner.temp }}
+
+            - name: Install dependencies
+              run: npm ci --ignore-scripts
+
+            - name: Build
+              run: npm run build
+
+            - name: Lint
+              run: npm run lint
+
+            # Unit tests only. The end-to-end tests are switched off, because installing Playwright's Ubuntu packages stalls on
+            # some runners. The project's commands are put on the path first, as 'npm run' would have done.
+            # TODO: Run the end-to-end tests again once the job no longer downloads Ubuntu packages. Run the job in
+            # Playwright's Docker image ('mcr.microsoft.com/playwright'), which has Chromium and its packages built in: add
+            # a 'container' to the job with the image tag Playwright's Docker docs give for the '@playwright/test' version,
+            # pinned by digest for OpenSSF Scorecard. Then add back the two steps below, one before this step and one
+            # after it, and run 'npm test' in this step. No browser install step is needed, as the image already has the
+            # browsers.
+            #
+            # Before this step. 'vite.config.ts' serves over HTTPS with a certificate from '../../localhost/', which exists
+            # only on a developer's machine, so the runner gets a throwaway self-signed one at the same path.
+            # 'playwright.config.ts' accepts it on CI.
+            # - name: Create localhost certificate
+            #   if: hashFiles('playwright.config.ts') != ''
+            #   run: |
+            #       mkdir -p ../../localhost
+            #       openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj "/CN=localhost" -keyout ../../localhost/localhost+1-key.pem -out ../../localhost/localhost+1.pem
+            #
+            # After this step, only when a step fails. Playwright saves a trace of each failed test in 'test-results/',
+            # which the runner discards. Kept for a week, to open with 'npx playwright show-trace'.
+            # - name: Upload Playwright results
+            #   if: failure() && hashFiles('playwright.config.ts') != ''
+            #   uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+            #   with:
+            #       name: playwright-results
+            #       path: test-results/
+            #       retention-days: 7
+            - name: Test
+              run: |
+                  export PATH="$PWD/node_modules/.bin:$PATH"
+                  node -e "import('@dpuse/dpuse-development').then(m => m.testProject(['unit']))"
+
+            - name: Audit
+              run: npm run audit

@@ -1,0 +1,23 @@
+{
+    "id": "dpuse-tool-papaparse-csv-parser",
+    "label": {
+        "en": "Papa Parse CSV Parser"
+    },
+    "description": {
+        "en": "..."
+    },
+    "actionNames": [
+        "parseStream",
+        "parsePreview"
+    ],
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2f6f4e\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 9h18M3 14h18M9 4v16M15 4v16\"/></svg>",
+    "iconDark": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 9h18M3 14h18M9 4v16M15 4v16\"/></svg>",
+    "parser": {
+        "dataFormatIds": [
+            "dtv"
+        ]
+    },
+    "statusId": "alpha",
+    "typeId": "tool",
+    "version": "1.0.0"
+}

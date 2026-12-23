@@ -1,0 +1,102 @@
+name: Publish
+
+on:
+    release:
+        types: [published]
+
+permissions:
+    actions: read
+    contents: read
+    id-token: write
+
+jobs:
+    publish:
+        name: Publish
+        runs-on: ubuntu-latest
+        timeout-minutes: 30 # GitHub's default is 6 hours, which a stuck CI run would otherwise hold the job for.
+        steps:
+            # A release is created straight after its push, so this runs alongside CI. Publishing waits for that CI run on
+            # the same commit and stops if it fails, so CI's checks run once and gate every release, including one created
+            # by hand on GitHub. The run is looked for again for a few minutes, as CI may not have been queued yet or
+            # GitHub's API may briefly fail.
+            - name: Wait for CI
+              run: |
+                  for attempt in $(seq 1 18); do
+                      run_id="$(gh run list --workflow ci.yml --commit "$GITHUB_SHA" --event push --limit 1 --json databaseId --jq '.[0].databaseId // empty' || true)"
+                      if [ -n "$run_id" ]; then break; fi
+                      sleep 10
+                  done
+                  if [ -z "$run_id" ]; then
+                      echo "::error::No CI run found for commit $GITHUB_SHA"
+                      exit 1
+                  fi
+                  gh run watch "$run_id" --exit-status --compact --interval 10
+              env:
+                  GH_REPO: ${{ github.repository }}
+                  GH_TOKEN: ${{ github.token }}
+
+            - name: Checkout
+              uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+            # TODO: When the Node version below ships with npm 12, keep only the later 'Setup Node with npm cache' step, renamed
+            # 'Setup Node', and remove this step and 'Setup npm'. Until then Node is set up twice: first with caching off, because
+            # setup-node checks the cache with the npm bundled with Node (11), which 'devEngines' in package.json rejects. Caching
+            # must be switched off explicitly, as setup-node turns it on by itself when package.json names a package manager.
+            - name: Setup Node
+              uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+              with:
+                  node-version: 26
+                  package-manager-cache: false
+
+            # Replaces the bundled npm with npm 12, unpacked from a download checked against a pinned hash. Not installed with
+            # 'npm install -g', which OpenSSF Scorecard always counts as unpinned. Runs in the temp folder to keep the download
+            # out of the checkout. When changing the version, update the URL and take the new hash from:
+            #   npm view npm@<version> dist.integrity | base64 -d | xxd -p | tr -d '\n'
+            - name: Setup npm
+              run: |
+                  curl --proto '=https' --retry 3 --retry-all-errors -fsSLo npm.tgz https://registry.npmjs.org/npm/-/npm-12.1.0.tgz
+                  echo "17286eeb6a4dc7bd180acff9f9d1262504c556648ac2fa39080d2abc19060d1a686f8d8c27a1b6450dad77178a3389d89c8643aa4600c4482ab687a39fd406b5  npm.tgz" | sha512sum -c -
+                  npm_directory="$(dirname "$(dirname "$(command -v node)")")/lib/node_modules/npm"
+                  rm -rf "$npm_directory" && mkdir "$npm_directory"
+                  tar -xzf npm.tgz -C "$npm_directory" --strip-components=1
+                  npm --version
+              working-directory: ${{ runner.temp }}
+
+            # The same Node again, now with npm 12, so the npm cache can be used.
+            - name: Setup Node with npm cache
+              uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+              with:
+                  node-version: 26
+                  cache: npm
+                  registry-url: https://registry.npmjs.org
+
+            # Only in projects with Rust code. Unpacked from a download checked against a pinned hash, as npm is above. Rust
+            # itself needs no step: the runner's 'rustup' installs the version 'rust-toolchain.toml' names on the first build.
+            # When changing the version, update the URL and take the new hash from the release's list of files on GitHub.
+            - name: Setup wasm-pack
+              if: hashFiles('rust/Cargo.toml') != ''
+              run: |
+                  curl --proto '=https' --retry 3 --retry-all-errors -fsSLo wasm-pack.tgz https://github.com/wasm-bindgen/wasm-pack/releases/download/v0.15.0/wasm-pack-v0.15.0-x86_64-unknown-linux-musl.tar.gz
+                  echo "c09f971ecaed9a2efc80fdcea7a00ef6b53c7fadc8c57d1f61b53a6aa66b668a  wasm-pack.tgz" | sha256sum -c -
+                  tar -xzf wasm-pack.tgz -C "$HOME/.cargo/bin" --strip-components=1 wasm-pack-v0.15.0-x86_64-unknown-linux-musl/wasm-pack
+                  wasm-pack --version
+              working-directory: ${{ runner.temp }}
+
+            - name: Install dependencies
+              run: npm ci --ignore-scripts
+
+            - name: Build
+              run: npm run build
+
+            # One step for every project: the action publishes to npm, uploads to DPUse, or both, as the module type requires.
+            # Called directly rather than through a package.json script, as a script named 'publish' would be run again by
+            # 'npm publish' itself. The project's own commands, such as 'wrangler', are put on the path first, which
+            # 'npm run' would otherwise have done.
+            - name: Publish
+              run: |
+                  export PATH="$PWD/node_modules/.bin:$PATH"
+                  node -e "import('@dpuse/dpuse-development').then(m => m.publishProject())"
+              env:
+                  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PUBLISH_TOKEN }}
+                  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+                  DPUSE_RELEASE_SECRET: ${{ secrets.DPUSE_RELEASE_SECRET }}
