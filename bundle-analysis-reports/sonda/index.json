@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "0.14.0",
-    "generatedAt": "2026-12-23T15:32:36.038Z",
+    "generatedAt": "2026-12-25T22:04:12.475Z",
     "integration": "vite",
     "sources": false,
     "gzip": true,
@@ -21,8 +21,8 @@
       "name": "[unassigned]",
       "type": "other",
       "format": "other",
-      "uncompressed": 5930,
-      "gzip": 610,
+      "uncompressed": 6158,
+      "gzip": 569,
       "brotli": 0,
       "parent": "dist/dpuse-tool-papaparse-csv-parser.es.js"
     },
@@ -30,8 +30,8 @@
       "kind": "asset",
       "name": "dist/dpuse-tool-papaparse-csv-parser.es.js",
       "type": "script",
-      "uncompressed": 57847,
-      "gzip": 15156,
+      "uncompressed": 58345,
+      "gzip": 15213,
       "brotli": 0
     },
     {
@@ -39,15 +39,15 @@
       "name": "node_modules/@dpuse/dpuse-shared/dist/dpuse-shared.es.js",
       "type": "script",
       "format": "esm",
-      "uncompressed": 81062
+      "uncompressed": 82362
     },
     {
       "kind": "chunk",
       "name": "node_modules/@dpuse/dpuse-shared/dist/dpuse-shared.es.js",
       "type": "script",
       "format": "esm",
-      "uncompressed": 26154,
-      "gzip": 5747,
+      "uncompressed": 26446,
+      "gzip": 5817,
       "brotli": 0,
       "parent": "dist/dpuse-tool-papaparse-csv-parser.es.js"
     },
@@ -63,8 +63,8 @@
       "name": "node_modules/papaparse/papaparse.min.js",
       "type": "script",
       "format": "cjs",
-      "uncompressed": 22250,
-      "gzip": 7180,
+      "uncompressed": 22237,
+      "gzip": 7198,
       "brotli": 0,
       "parent": "dist/dpuse-tool-papaparse-csv-parser.es.js"
     },
@@ -73,15 +73,15 @@
       "name": "src/index.ts",
       "type": "script",
       "format": "esm",
-      "uncompressed": 7859
+      "uncompressed": 7893
     },
     {
       "kind": "chunk",
       "name": "src/index.ts",
       "type": "script",
       "format": "esm",
-      "uncompressed": 3513,
-      "gzip": 1619,
+      "uncompressed": 3504,
+      "gzip": 1630,
       "brotli": 0,
       "parent": "dist/dpuse-tool-papaparse-csv-parser.es.js"
     }

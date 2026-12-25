@@ -475,6 +475,35 @@ describe('Tool', () => {
             expect(chunks.map((chunk) => chunk.records)).toEqual([[['a']], [['b']], [['c']], [['d']], [['e']]]);
         });
 
+        it('rejects with the stream’s failure, and leaves no error unhandled when it then cancels the stream', async () => {
+            const stream = new ReadableStream<Uint8Array>({
+                pull(controller): void {
+                    controller.enqueue(new TextEncoder().encode('a\nb\n'));
+                    controller.error(new Error('The download stopped.'));
+                }
+            });
+
+            await expect(readParse(stream, buildStreamOptions({ chunkSize: 1 }))).rejects.toThrow('The download stopped.');
+        });
+
+        it('leaves no error unhandled when the read is stopped and the stream fails to cancel', async () => {
+            const stream = new ReadableStream<Uint8Array>({
+                start(controller): void {
+                    controller.enqueue(new TextEncoder().encode('a\nb\n')); // Then never ends.
+                },
+                cancel(): void {
+                    throw new Error('Cancel failed.');
+                }
+            });
+            const abortController = new AbortController();
+            const parsing = new Tool(TOOL_CONFIGS).parseStream(stream, buildStreamOptions({ abortSignal: abortController.signal, chunkSize: 1 }));
+
+            await parsing.next();
+            abortController.abort(new Error('Stopped.'));
+
+            await expect(parsing.next()).rejects.toThrow('Stopped.');
+        });
+
         it('reads an empty stream as no records', async () => {
             const { chunks, summary } = await readParse(streamOf(''), buildStreamOptions());
 

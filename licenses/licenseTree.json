@@ -1,5 +1,5 @@
 {
-  "version": "1.0.101",
+  "version": "1.0.102",
   "name": "@dpuse/dpuse-tool-papaparse-csv-parser",
   "dependencies": {
     "@dpuse/dpuse-development": {
@@ -125,7 +125,7 @@
           }
         },
         "@dpuse/dpuse-shared": {
-          "version": "1.0.288"
+          "version": "1.0.292"
         },
         "npm-check-updates": {
           "version": "23.1.1",
@@ -201,8 +201,8 @@
       }
     },
     "@dpuse/dpuse-shared": {
-      "version": "1.0.288",
-      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-shared/-/dpuse-shared-1.0.288.tgz",
+      "version": "1.0.292",
+      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-shared/-/dpuse-shared-1.0.292.tgz",
       "overridden": false,
       "dependencies": {
         "file-type": {
@@ -2011,7 +2011,7 @@
               }
             },
             "rolldown": {
-              "version": "1.5.1"
+              "version": "1.6.0"
             },
             "rollup": {},
             "typescript": {
@@ -2039,19 +2039,19 @@
               }
             },
             "vite": {
-              "version": "8.4.5"
+              "version": "8.4.6"
             },
             "webpack": {}
           }
         },
         "vite": {
-          "version": "8.4.5"
+          "version": "8.4.6"
         }
       }
     },
     "vite": {
-      "version": "8.4.5",
-      "resolved": "https://registry.npmjs.org/vite/-/vite-8.4.5.tgz",
+      "version": "8.4.6",
+      "resolved": "https://registry.npmjs.org/vite/-/vite-8.4.6.tgz",
       "overridden": false,
       "dependencies": {
         "@types/node": {
@@ -2156,20 +2156,20 @@
           }
         },
         "rolldown": {
-          "version": "1.5.1",
-          "resolved": "https://registry.npmjs.org/rolldown/-/rolldown-1.5.1.tgz",
+          "version": "1.6.0",
+          "resolved": "https://registry.npmjs.org/rolldown/-/rolldown-1.6.0.tgz",
           "overridden": false,
           "dependencies": {
             "@oxc-project/types": {
-              "version": "0.163.0",
-              "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.163.0.tgz",
+              "version": "0.164.0",
+              "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.164.0.tgz",
               "overridden": false
             },
             "@rolldown/binding-android-arm-eabi": {},
             "@rolldown/binding-android-arm64": {},
             "@rolldown/binding-darwin-arm64": {
-              "version": "1.5.1",
-              "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.5.1.tgz",
+              "version": "1.6.0",
+              "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.6.0.tgz",
               "overridden": false
             },
             "@rolldown/binding-darwin-x64": {},
@@ -2287,7 +2287,7 @@
             },
             "msw": {},
             "vite": {
-              "version": "8.4.5"
+              "version": "8.4.6"
             }
           }
         },
@@ -2344,7 +2344,7 @@
           "version": "0.2.17"
         },
         "vite": {
-          "version": "8.4.5"
+          "version": "8.4.6"
         },
         "why-is-node-running": {
           "version": "3.2.1",
