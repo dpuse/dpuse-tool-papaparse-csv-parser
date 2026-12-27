@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "0.14.0",
-    "generatedAt": "2026-12-25T22:04:12.475Z",
+    "generatedAt": "2026-12-27T10:16:39.789Z",
     "integration": "vite",
     "sources": false,
     "gzip": true,
@@ -21,8 +21,8 @@
       "name": "[unassigned]",
       "type": "other",
       "format": "other",
-      "uncompressed": 6158,
-      "gzip": 569,
+      "uncompressed": 6163,
+      "gzip": 568,
       "brotli": 0,
       "parent": "dist/dpuse-tool-papaparse-csv-parser.es.js"
     },
@@ -30,8 +30,8 @@
       "kind": "asset",
       "name": "dist/dpuse-tool-papaparse-csv-parser.es.js",
       "type": "script",
-      "uncompressed": 58345,
-      "gzip": 15213,
+      "uncompressed": 58591,
+      "gzip": 15303,
       "brotli": 0
     },
     {
@@ -39,15 +39,15 @@
       "name": "node_modules/@dpuse/dpuse-shared/dist/dpuse-shared.es.js",
       "type": "script",
       "format": "esm",
-      "uncompressed": 82362
+      "uncompressed": 84757
     },
     {
       "kind": "chunk",
       "name": "node_modules/@dpuse/dpuse-shared/dist/dpuse-shared.es.js",
       "type": "script",
       "format": "esm",
-      "uncompressed": 26446,
-      "gzip": 5817,
+      "uncompressed": 26687,
+      "gzip": 5914,
       "brotli": 0,
       "parent": "dist/dpuse-tool-papaparse-csv-parser.es.js"
     },
@@ -64,7 +64,7 @@
       "type": "script",
       "format": "cjs",
       "uncompressed": 22237,
-      "gzip": 7198,
+      "gzip": 7190,
       "brotli": 0,
       "parent": "dist/dpuse-tool-papaparse-csv-parser.es.js"
     },
@@ -81,7 +81,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 3504,
-      "gzip": 1630,
+      "gzip": 1631,
       "brotli": 0,
       "parent": "dist/dpuse-tool-papaparse-csv-parser.es.js"
     }
