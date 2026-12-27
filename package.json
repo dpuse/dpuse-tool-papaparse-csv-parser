@@ -66,6 +66,7 @@
     },
     "devDependencies": {
         "@dpuse/dpuse-development": "^1.1.129",
+        "@dpuse/dpuse-reader-shared": "^1.0.0",
         "@dpuse/eslint-config-dpuse": "^1.1.112",
         "@types/node": "^26.6.12",
         "@types/papaparse": "^5.5.3",

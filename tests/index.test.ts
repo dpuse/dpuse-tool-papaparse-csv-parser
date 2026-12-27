@@ -3,8 +3,9 @@ import { describe, expect, it, vi } from 'vitest';
 
 // ── Local Framework
 import { Tool } from '@/index';
-import { constructOtherValueDelimiterId, constructTextDecoder } from '@dpuse/dpuse-shared';
-import type { ParsedRecordsChunk, ParseStreamOptions, ParseStreamSummary, ToolConfig, ValueDelimiterId } from '@dpuse/dpuse-shared';
+import type { AuditStreamOptions, CompleteStreamAuditOptions, ParsedRecordsChunk, ParseStreamOptions, ParseStreamSummary } from '@dpuse/dpuse-shared';
+import { constructOtherValueDelimiterId, constructTextDecoder, loadReaderShared } from '@dpuse/dpuse-shared';
+import type { StreamAudit, ToolConfig, ValueDelimiterId } from '@dpuse/dpuse-shared';
 
 // ── Mocks ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -15,7 +16,9 @@ vi.mock('@dpuse/dpuse-shared', async (importOriginal) => {
     const decode = (input?: Uint8Array): string => Array.from(input ?? [], (byte) => (byte === 0x82 ? 'é' : String.fromCodePoint(byte))).join('');
     const constructTextDecoder: typeof original.constructTextDecoder = (encodingId, toolConfigs) =>
         encodingId === 'cp850' ? Promise.resolve({ decode, encoding: 'cp850' }) : original.constructTextDecoder(encodingId, toolConfigs);
-    return { ...original, constructTextDecoder: vi.fn(constructTextDecoder) };
+    // The shared reader library is loaded from the network too. The package the tests install stands in for it.
+    const loadReaderShared: typeof original.loadReaderShared = async () => await import('@dpuse/dpuse-reader-shared');
+    return { ...original, constructTextDecoder: vi.fn(constructTextDecoder), loadReaderShared: vi.fn(loadReaderShared) };
 });
 
 // ── Constants ────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -73,6 +76,18 @@ async function readParse(stream: ReadableStream<Uint8Array>, options: ParseStrea
         result = await parsing.next();
     }
     return { chunks, summary: result.value };
+}
+
+// Reads an audit through, keeping the number of records each chunk held and the audit it ends with.
+async function readAudit(stream: ReadableStream<Uint8Array>, options: AuditStreamOptions): Promise<{ recordCounts: number[]; streamAudit: StreamAudit }> {
+    const auditing = new Tool(TOOL_CONFIGS).auditStream(stream, options);
+    const recordCounts: number[] = [];
+    let result = await auditing.next();
+    while (result.done !== true) {
+        recordCounts.push(result.value.recordCount);
+        result = await auditing.next();
+    }
+    return { recordCounts, streamAudit: result.value };
 }
 
 describe('Tool', () => {
@@ -534,6 +549,54 @@ describe('Tool', () => {
 
             await expect(parsing.next()).rejects.toThrow('Stopped.');
             expect(cancel).toHaveBeenCalled();
+        });
+    });
+
+    describe('auditStream', () => {
+        const completeOptions: CompleteStreamAuditOptions = {
+            countsLeadingRecord: false,
+            dateOrderId: 'dayFirst',
+            decimalSeparatorId: '.',
+            declaredColumnConfigs: undefined,
+            labels: []
+        };
+
+        it('audits the records it reads with the shared reader library, and hands back the audit with its summary', async () => {
+            const { recordCounts, streamAudit } = await readAudit(streamOf('Name,Amount\nAnn,1.5\nBob,2\n'), { ...buildStreamOptions(), hasHeaders: undefined });
+
+            expect(loadReaderShared).toHaveBeenCalledWith(TOOL_CONFIGS);
+            expect(recordCounts.reduce((total, recordCount) => total + recordCount, 0)).toBe(3);
+            expect(streamAudit.leadingRecord).toEqual(['Name', 'Amount']); // Held back for the caller to decide whether it is a header.
+            expect(streamAudit.summary).toMatchObject({ issueCount: 0, recordCount: 3 });
+            expect(streamAudit.summary.auditDuration).toBeGreaterThanOrEqual(0); // Timed apart from the read, so the caller can count it as auditing.
+
+            const { columns, dataRecordCount } = streamAudit.complete({ ...completeOptions, labels: ['Name', 'Amount'] });
+
+            expect(dataRecordCount).toBe(2);
+            expect(columns.map(({ dataTypeId }) => dataTypeId)).toEqual(['string', 'numeric']);
+        });
+
+        it('counts the first record as data for an item known to have no header', async () => {
+            const { streamAudit } = await readAudit(streamOf('1\n2\n'), { ...buildStreamOptions(), hasHeaders: false });
+
+            expect(streamAudit.leadingRecord).toBeUndefined();
+            expect(streamAudit.complete(completeOptions)).toMatchObject({ columns: [{ validValueCount: 2 }], dataRecordCount: 2 });
+        });
+
+        it('hands back the summary parseStream gives the same text, with a record it could not read', async () => {
+            const text = 'a,b\nab"c,1\n2,ok\n';
+            const { summary } = await readParse(streamOf(text), buildStreamOptions());
+
+            const { streamAudit } = await readAudit(streamOf(text), { ...buildStreamOptions(), hasHeaders: undefined });
+
+            expect(streamAudit.summary).toMatchObject(summary);
+        });
+
+        it('rejects with the signal’s reason when the operation is aborted before it starts reading', async () => {
+            const abortController = new AbortController();
+            abortController.abort(new Error('Stopped.'));
+
+            await expect(readAudit(streamOf('a,b\n'), { ...buildStreamOptions({ abortSignal: abortController.signal }), hasHeaders: undefined })).rejects.toThrow('Stopped.');
         });
     });
 });
