@@ -1,10 +1,10 @@
 {
-  "version": "1.0.104",
+  "version": "1.0.105",
   "name": "@dpuse/dpuse-tool-papaparse-csv-parser",
   "dependencies": {
     "@dpuse/dpuse-development": {
-      "version": "1.1.129",
-      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-development/-/dpuse-development-1.1.129.tgz",
+      "version": "1.1.131",
+      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-development/-/dpuse-development-1.1.131.tgz",
       "overridden": false,
       "dependencies": {
         "@cyclonedx/cyclonedx-npm": {
@@ -125,7 +125,7 @@
           }
         },
         "@dpuse/dpuse-shared": {
-          "version": "1.0.299"
+          "version": "1.0.300"
         },
         "npm-check-updates": {
           "version": "23.1.1",
@@ -200,9 +200,19 @@
         }
       }
     },
+    "@dpuse/dpuse-reader-shared": {
+      "version": "1.0.2",
+      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-reader-shared/-/dpuse-reader-shared-1.0.2.tgz",
+      "overridden": false,
+      "dependencies": {
+        "@dpuse/dpuse-shared": {
+          "version": "1.0.300"
+        }
+      }
+    },
     "@dpuse/dpuse-shared": {
-      "version": "1.0.299",
-      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-shared/-/dpuse-shared-1.0.299.tgz",
+      "version": "1.0.300",
+      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-shared/-/dpuse-shared-1.0.300.tgz",
       "overridden": false,
       "dependencies": {
         "file-type": {
@@ -219,16 +229,16 @@
                   "version": "4.4.3"
                 },
                 "strtok3": {
-                  "version": "10.10.1"
+                  "version": "10.11.0"
                 },
                 "token-types": {
-                  "version": "6.2.1"
+                  "version": "6.2.2"
                 }
               }
             },
             "strtok3": {
-              "version": "10.10.1",
-              "resolved": "https://registry.npmjs.org/strtok3/-/strtok3-10.10.1.tgz",
+              "version": "10.11.0",
+              "resolved": "https://registry.npmjs.org/strtok3/-/strtok3-10.11.0.tgz",
               "overridden": false,
               "dependencies": {
                 "@tokenizer/token": {
@@ -239,13 +249,13 @@
               }
             },
             "token-types": {
-              "version": "6.2.1",
-              "resolved": "https://registry.npmjs.org/token-types/-/token-types-6.2.1.tgz",
+              "version": "6.2.2",
+              "resolved": "https://registry.npmjs.org/token-types/-/token-types-6.2.2.tgz",
               "overridden": false,
               "dependencies": {
                 "@borewit/text-codec": {
-                  "version": "0.2.3",
-                  "resolved": "https://registry.npmjs.org/@borewit/text-codec/-/text-codec-0.2.3.tgz",
+                  "version": "1.0.0",
+                  "resolved": "https://registry.npmjs.org/@borewit/text-codec/-/text-codec-1.0.0.tgz",
                   "overridden": false
                 },
                 "@tokenizer/token": {
