@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "version": "0.14.0",
-    "generatedAt": "2026-12-27T15:49:53.511Z",
+    "version": "0.15.0",
+    "generatedAt": "2026-12-28T10:21:33.362Z",
     "integration": "vite",
     "sources": false,
     "gzip": true,
@@ -21,8 +21,8 @@
       "name": "[unassigned]",
       "type": "other",
       "format": "other",
-      "uncompressed": 6205,
-      "gzip": 569,
+      "uncompressed": 6290,
+      "gzip": 567,
       "brotli": 0,
       "parent": "dist/dpuse-tool-papaparse-csv-parser.es.js"
     },
@@ -30,8 +30,8 @@
       "kind": "asset",
       "name": "dist/dpuse-tool-papaparse-csv-parser.es.js",
       "type": "script",
-      "uncompressed": 59353,
-      "gzip": 15461,
+      "uncompressed": 60712,
+      "gzip": 15857,
       "brotli": 0
     },
     {
@@ -39,15 +39,15 @@
       "name": "node_modules/@dpuse/dpuse-shared/dist/dpuse-shared.es.js",
       "type": "script",
       "format": "esm",
-      "uncompressed": 84844
+      "uncompressed": 88382
     },
     {
       "kind": "chunk",
       "name": "node_modules/@dpuse/dpuse-shared/dist/dpuse-shared.es.js",
       "type": "script",
       "format": "esm",
-      "uncompressed": 27264,
-      "gzip": 6025,
+      "uncompressed": 27724,
+      "gzip": 6186,
       "brotli": 0,
       "parent": "dist/dpuse-tool-papaparse-csv-parser.es.js"
     },
@@ -64,7 +64,7 @@
       "type": "script",
       "format": "cjs",
       "uncompressed": 22237,
-      "gzip": 7189,
+      "gzip": 7175,
       "brotli": 0,
       "parent": "dist/dpuse-tool-papaparse-csv-parser.es.js"
     },
@@ -73,15 +73,15 @@
       "name": "src/index.ts",
       "type": "script",
       "format": "esm",
-      "uncompressed": 8462
+      "uncompressed": 10174
     },
     {
       "kind": "chunk",
       "name": "src/index.ts",
       "type": "script",
       "format": "esm",
-      "uncompressed": 3647,
-      "gzip": 1677,
+      "uncompressed": 4461,
+      "gzip": 1928,
       "brotli": 0,
       "parent": "dist/dpuse-tool-papaparse-csv-parser.es.js"
     }

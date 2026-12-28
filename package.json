@@ -1,6 +1,6 @@
 {
     "name": "@dpuse/dpuse-tool-papaparse-csv-parser",
-    "version": "1.0.106",
+    "version": "1.0.107",
     "private": false,
     "description": "...",
     "license": "MIT",
@@ -61,12 +61,12 @@
         "test": "node -e \"import('@dpuse/dpuse-development').then(m => m.testProject())\""
     },
     "dependencies": {
-        "@dpuse/dpuse-shared": "^1.0.300",
+        "@dpuse/dpuse-shared": "^1.0.302",
         "papaparse": "^5.7.2"
     },
     "devDependencies": {
-        "@dpuse/dpuse-development": "^1.1.131",
-        "@dpuse/dpuse-reader-shared": "^1.0.2",
+        "@dpuse/dpuse-development": "^1.1.134",
+        "@dpuse/dpuse-reader-shared": "^1.0.104",
         "@dpuse/eslint-config-dpuse": "^1.1.112",
         "@types/node": "^26.6.12",
         "@types/papaparse": "^5.5.3",
@@ -74,7 +74,7 @@
         "@vitest/coverage-v8": "^5.1.2",
         "eslint": "^10.17.0",
         "prettier": "^3.10.3",
-        "sonda": "^0.14.0",
+        "sonda": "^0.15.0",
         "typescript": "^6.0.3",
         "vite": "^8.4.6",
         "vite-plugin-dts": "^5.1.2",

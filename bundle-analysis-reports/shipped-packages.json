@@ -1,6 +1,6 @@
 {
     "packages": [
-        "@dpuse/dpuse-shared@1.0.300",
+        "@dpuse/dpuse-shared@1.0.302",
         "papaparse@5.7.2",
         "valibot@1.6.0"
     ],

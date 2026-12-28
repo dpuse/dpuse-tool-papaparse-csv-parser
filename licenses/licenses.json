@@ -1,10 +1,10 @@
 {
-    "@dpuse/dpuse-shared@1.0.300": {
+    "@dpuse/dpuse-shared@1.0.302": {
         "licenses": "MIT",
         "repository": "https://github.com/dpuse/dpuse-shared",
         "publisher": "Jonathan Terrell",
         "path": "node_modules/@dpuse/dpuse-shared",
-        "licenseFile": "downloads/@dpuse/dpuse-shared@1.0.300-LICENSE.txt"
+        "licenseFile": "downloads/@dpuse/dpuse-shared@1.0.302-LICENSE.txt"
     },
     "papaparse@5.7.2": {
         "licenses": "MIT",

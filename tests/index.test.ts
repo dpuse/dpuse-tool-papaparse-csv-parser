@@ -2,6 +2,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 // ── Local Framework
+import { DEFAULT_DELIMITED_TEXT_READING_CONFIG } from '@dpuse/dpuse-shared';
 import { Tool } from '@/index';
 import type { AuditStreamOptions, CompleteStreamAuditOptions, ParsedRecordsChunk, ParseStreamOptions, ParseStreamSummary } from '@dpuse/dpuse-shared';
 import { constructOtherValueDelimiterId, constructTextDecoder, loadReaderShared } from '@dpuse/dpuse-shared';
@@ -549,6 +550,91 @@ describe('Tool', () => {
 
             await expect(parsing.next()).rejects.toThrow('Stopped.');
             expect(cancel).toHaveBeenCalled();
+        });
+    });
+
+    describe('reading settings', () => {
+        it('reads with the quote character chosen, and with none', async () => {
+            const singleQuote = { ...DEFAULT_DELIMITED_TEXT_READING_CONFIG, quoteCharacter: "'" };
+            const noQuote = { ...DEFAULT_DELIMITED_TEXT_READING_CONFIG, quoteCharacter: '' };
+
+            const { chunks: singleQuoteChunks } = await readParse(streamOf("'a,b',\"c\n"), buildStreamOptions({ delimitedTextReadingConfig: singleQuote }));
+            const { chunks: noQuoteChunks, summary } = await readParse(streamOf('"a,b"\n1,2"\n'), buildStreamOptions({ delimitedTextReadingConfig: noQuote }));
+
+            expect(singleQuoteChunks.flatMap((chunk) => chunk.records)).toEqual([['a,b', '"c']]);
+            expect(noQuoteChunks.flatMap((chunk) => chunk.records)).toEqual([
+                ['"a', 'b"'],
+                ['1', '2"']
+            ]);
+            expect(summary.issueCount).toBe(0);
+        });
+
+        it('reads a quote written after the escape character chosen as part of its value', async () => {
+            const delimitedTextReadingConfig = { ...DEFAULT_DELIMITED_TEXT_READING_CONFIG, escapeCharacter: '\\' };
+
+            const { chunks } = await readParse(streamOf('"a\\"b",c\n'), buildStreamOptions({ delimitedTextReadingConfig }));
+
+            expect(chunks.flatMap((chunk) => chunk.records)).toEqual([['a"b', 'c']]);
+        });
+
+        it('leaves out and counts the lines that start with the comment character, however the text is split into pieces', async () => {
+            const delimitedTextReadingConfig = { ...DEFAULT_DELIMITED_TEXT_READING_CONFIG, commentCharacter: '#' };
+            const stream = new ReadableStream<Uint8Array>({
+                start(controller): void {
+                    for (const piece of ['#x\na,b\n#', 'y\n1,2\n', '#z']) controller.enqueue(new TextEncoder().encode(piece));
+                    controller.close();
+                }
+            });
+
+            const { chunks, summary } = await readParse(stream, buildStreamOptions({ delimitedTextReadingConfig }));
+
+            expect(chunks.flatMap((chunk) => chunk.records)).toEqual([
+                ['a', 'b'],
+                ['1', '2']
+            ]);
+            expect(summary).toMatchObject({ commentLineCount: 3, recordCount: 2 });
+        });
+
+        it('stops at the record limit, says the item was not read whole, and reads no more of the stream', async () => {
+            let pullCount = 0;
+            const stream = new ReadableStream<Uint8Array>({
+                pull(controller): void {
+                    pullCount++;
+                    controller.enqueue(new TextEncoder().encode('a,b\n1,2\n3,4\n'));
+                }
+            });
+            const delimitedTextReadingConfig = { ...DEFAULT_DELIMITED_TEXT_READING_CONFIG, recordLimit: 2 };
+
+            const { chunks, summary } = await readParse(stream, buildStreamOptions({ delimitedTextReadingConfig }));
+
+            expect(chunks.flatMap((chunk) => chunk.records)).toEqual([
+                ['a', 'b'],
+                ['1', '2']
+            ]);
+            expect(summary).toMatchObject({ isComplete: false, recordCount: 2 });
+            expect(pullCount).toBeLessThanOrEqual(2);
+        });
+
+        it('reads a preview with the same settings', async () => {
+            const delimitedTextReadingConfig = { ...DEFAULT_DELIMITED_TEXT_READING_CONFIG, commentCharacter: '#', quoteCharacter: "'", recordLimit: 2 };
+            const bytes = new TextEncoder().encode("#x\n'a;b';c\n1;2\n3;4\n5;");
+
+            const preview = await new Tool(TOOL_CONFIGS).parsePreview(bytes, {
+                dataFormatId: 'dtv',
+                delimitedTextReadingConfig,
+                encodingId: 'utf-8',
+                isComplete: false,
+                valueDelimiterIds: [',', ';']
+            });
+
+            expect(preview).toMatchObject({
+                issues: [],
+                parsedRecords: [
+                    ['a;b', 'c'],
+                    ['1', '2']
+                ],
+                valueDelimiterId: ';'
+            });
         });
     });
 

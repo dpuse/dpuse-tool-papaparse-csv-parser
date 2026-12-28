@@ -1,10 +1,10 @@
 {
-  "version": "1.0.105",
+  "version": "1.0.106",
   "name": "@dpuse/dpuse-tool-papaparse-csv-parser",
   "dependencies": {
     "@dpuse/dpuse-development": {
-      "version": "1.1.131",
-      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-development/-/dpuse-development-1.1.131.tgz",
+      "version": "1.1.134",
+      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-development/-/dpuse-development-1.1.134.tgz",
       "overridden": false,
       "dependencies": {
         "@cyclonedx/cyclonedx-npm": {
@@ -125,7 +125,7 @@
           }
         },
         "@dpuse/dpuse-shared": {
-          "version": "1.0.300"
+          "version": "1.0.302"
         },
         "npm-check-updates": {
           "version": "23.1.1",
@@ -201,18 +201,18 @@
       }
     },
     "@dpuse/dpuse-reader-shared": {
-      "version": "1.0.2",
-      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-reader-shared/-/dpuse-reader-shared-1.0.2.tgz",
+      "version": "1.0.104",
+      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-reader-shared/-/dpuse-reader-shared-1.0.104.tgz",
       "overridden": false,
       "dependencies": {
         "@dpuse/dpuse-shared": {
-          "version": "1.0.300"
+          "version": "1.0.302"
         }
       }
     },
     "@dpuse/dpuse-shared": {
-      "version": "1.0.300",
-      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-shared/-/dpuse-shared-1.0.300.tgz",
+      "version": "1.0.302",
+      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-shared/-/dpuse-shared-1.0.302.tgz",
       "overridden": false,
       "dependencies": {
         "file-type": {
@@ -1778,8 +1778,8 @@
       "overridden": false
     },
     "sonda": {
-      "version": "0.14.0",
-      "resolved": "https://registry.npmjs.org/sonda/-/sonda-0.14.0.tgz",
+      "version": "0.15.0",
+      "resolved": "https://registry.npmjs.org/sonda/-/sonda-0.15.0.tgz",
       "overridden": false,
       "dependencies": {
         "@jridgewell/remapping": {
