@@ -1,7 +1,7 @@
 {
-    "id": "dpuse-tool-papaparse-csv-parser",
+    "id": "dpuse-tool-papaparse-csv-reader",
     "label": {
-        "en": "Papa Parse CSV Parser"
+        "en": "Papa Parse CSV Reader"
     },
     "description": {
         "en": "..."

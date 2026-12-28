@@ -1,5 +1,5 @@
 {
-    "name": "@dpuse/dpuse-tool-papaparse-csv-parser",
+    "name": "@dpuse/dpuse-tool-papaparse-csv-reader",
     "version": "1.0.107",
     "private": false,
     "description": "...",
@@ -9,18 +9,18 @@
     "sideEffects": false,
     "homepage": "https://www.dpuse.app",
     "bugs": {
-        "url": "https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/issues"
+        "url": "https://github.com/dpuse/dpuse-tool-papaparse-csv-reader/issues"
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/dpuse/dpuse-tool-papaparse-csv-parser.git"
+        "url": "git+https://github.com/dpuse/dpuse-tool-papaparse-csv-reader.git"
     },
-    "module": "./dist/dpuse-tool-papaparse-csv-parser.es.js",
+    "module": "./dist/dpuse-tool-papaparse-csv-reader.es.js",
     "types": "./dist/types/src/index.d.ts",
     "exports": {
         ".": {
             "types": "./dist/types/src/index.d.ts",
-            "import": "./dist/dpuse-tool-papaparse-csv-parser.es.js"
+            "import": "./dist/dpuse-tool-papaparse-csv-reader.es.js"
         }
     },
     "files": [

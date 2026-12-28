@@ -1,17 +1,17 @@
-# DPUse Papa Parse CSV Parser Tool
+# DPUse Papa Parse CSV Reader Tool
 
 <!-- OPENING_START -->
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![CI](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/actions/workflows/ci.yml/badge.svg)](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/actions/workflows/codeql.yml/badge.svg)](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/security/code-scanning)
-![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdpuse%2Fdpuse-tool-papaparse-csv-parser%2Fmain%2Fcode-health-reports%2Fvitest%2Fbadge.json)
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dpuse_dpuse-tool-papaparse-csv-parser&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dpuse_dpuse-tool-papaparse-csv-parser)
-[![DPUse version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.dpuse.app%2Fconfigs%2Fdpuse-tool-papaparse-csv-parser&query=%24.data.version&prefix=v&label=DPUse&color=blue)](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/releases/latest)
+[![CI](https://github.com/dpuse/dpuse-tool-papaparse-csv-reader/actions/workflows/ci.yml/badge.svg)](https://github.com/dpuse/dpuse-tool-papaparse-csv-reader/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/dpuse/dpuse-tool-papaparse-csv-reader/actions/workflows/codeql.yml/badge.svg)](https://github.com/dpuse/dpuse-tool-papaparse-csv-reader/security/code-scanning)
+![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdpuse%2Fdpuse-tool-papaparse-csv-reader%2Fmain%2Fcode-health-reports%2Fvitest%2Fbadge.json)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dpuse_dpuse-tool-papaparse-csv-reader&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dpuse_dpuse-tool-papaparse-csv-reader)
+[![DPUse version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.dpuse.app%2Fconfigs%2Fdpuse-tool-papaparse-csv-reader&query=%24.data.version&prefix=v&label=DPUse&color=blue)](https://github.com/dpuse/dpuse-tool-papaparse-csv-reader/releases/latest)
 
 ...
 
-[Report a Vulnerability](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/security/advisories/new) · [Open an Issue](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/issues)
+[Report a Vulnerability](https://github.com/dpuse/dpuse-tool-papaparse-csv-reader/security/advisories/new) · [Open an Issue](https://github.com/dpuse/dpuse-tool-papaparse-csv-reader/issues)
 
 ## About DPUse
 
@@ -34,20 +34,20 @@ This tool is automatically uploaded to the DPUse Engine cloud once released and 
 You may view or clone this repository for your own purposes, such as building a new, similar tool, though there is currently no process to accept third-party tools into DPUse at this stage.
 
 ```bash
-git clone https://github.com/dpuse/dpuse-tool-papaparse-csv-parser.git
-cd dpuse-tool-papaparse-csv-parser
+git clone https://github.com/dpuse/dpuse-tool-papaparse-csv-reader.git
+cd dpuse-tool-papaparse-csv-reader
 npm install
 ```
 
 _Requires [Node.js](https://nodejs.org/) 26 or later, [npm](https://www.npmjs.com/) 12 or later, and [TypeScript](https://www.typescriptlang.org/) 6.0.3 or a later 6.0 release. Later versions, including TypeScript 7, are not supported yet._
 
-This repository is managed using the common set of actions provided by [@dpuse/dpuse-development](https://github.com/dpuse/dpuse-development). See the `scripts` block in [package.json](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/blob/main/package.json) for details.
+This repository is managed using the common set of actions provided by [@dpuse/dpuse-development](https://github.com/dpuse/dpuse-development). See the `scripts` block in [package.json](https://github.com/dpuse/dpuse-tool-papaparse-csv-reader/blob/main/package.json) for details.
 
 ### Release Status
 
 DPUse is a new product, and this tool is a release candidate: complete and in use across DPUse, but not yet at its first stable release.
 
-Every release is listed on the [Releases](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/releases) page.
+Every release is listed on the [Releases](https://github.com/dpuse/dpuse-tool-papaparse-csv-reader/releases) page.
 
 <!-- USAGE_END -->
 
@@ -59,9 +59,9 @@ License data is updated each time `npm run document` is run, using [CycloneDX](h
 
 | Dependency                                                   | Version | License(s) | Document                                                                                                                                 |
 | :----------------------------------------------------------- | :-----: | :--------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
-| [@dpuse/dpuse-shared](https://github.com/dpuse/dpuse-shared) | 1.0.302 | MIT        | [LICENSE](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/blob/main/licenses/downloads/@dpuse/dpuse-shared@1.0.302-LICENSE.txt) |
-| [papaparse](https://github.com/mholt/PapaParse)              |  5.7.2  | MIT        | [LICENSE](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/blob/main/licenses/downloads/papaparse@5.7.2-LICENSE.txt)             |
-| [valibot](https://github.com/open-circle/valibot)            |  1.6.0  | MIT        | [LICENSE](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/blob/main/licenses/downloads/valibot@1.6.0-LICENSE.txt)               |
+| [@dpuse/dpuse-shared](https://github.com/dpuse/dpuse-shared) | 1.0.302 | MIT        | [LICENSE](https://github.com/dpuse/dpuse-tool-papaparse-csv-reader/blob/main/licenses/downloads/@dpuse/dpuse-shared@1.0.302-LICENSE.txt) |
+| [papaparse](https://github.com/mholt/PapaParse)              |  5.7.2  | MIT        | [LICENSE](https://github.com/dpuse/dpuse-tool-papaparse-csv-reader/blob/main/licenses/downloads/papaparse@5.7.2-LICENSE.txt)             |
+| [valibot](https://github.com/open-circle/valibot)            |  1.6.0  | MIT        | [LICENSE](https://github.com/dpuse/dpuse-tool-papaparse-csv-reader/blob/main/licenses/downloads/valibot@1.6.0-LICENSE.txt)               |
 
 ### Dependency Tree
 
@@ -83,7 +83,7 @@ _Note: Sonda's Vite reports currently exclude CSS files, since Vite does not gen
 
 | Chunk/Module/File                                                     | Composition                                                                                    |
 | :-------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------- |
-| **dist/dpuse-tool-papaparse-csv-parser.es.js**                        | 59.3&nbsp;kB&nbsp;·&nbsp;gzip&nbsp;15.5&nbsp;kB&nbsp;·&nbsp;100.0%&nbsp;of&nbsp;the&nbsp;build |
+| **dist/dpuse-tool-papaparse-csv-reader.es.js**                        | 59.3&nbsp;kB&nbsp;·&nbsp;gzip&nbsp;15.5&nbsp;kB&nbsp;·&nbsp;100.0%&nbsp;of&nbsp;the&nbsp;build |
 | &nbsp;&nbsp;&nbsp;&nbsp;@dpuse/dpuse-shared → dist/dpuse-shared.es.js | `█████████░░░░░░░░░░░`&nbsp;45.7%&nbsp;·&nbsp;27.1&nbsp;kB                                     |
 | &nbsp;&nbsp;&nbsp;&nbsp;papaparse → papaparse.min.js                  | `███████░░░░░░░░░░░░░`&nbsp;36.6%&nbsp;·&nbsp;21.7&nbsp;kB                                     |
 | &nbsp;&nbsp;&nbsp;&nbsp;src → index.ts                                | `█░░░░░░░░░░░░░░░░░░░`&nbsp;7.3%&nbsp;·&nbsp;4.4&nbsp;kB                                       |
@@ -105,7 +105,7 @@ This section is updated each time `npm run document` is run. Settings come from 
 
 | Check                | Status | What it does                                                                                                                                                                                             |
 | :------------------- | :----- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Unit tests           | ✅ On  | [Vitest](https://vitest.dev) runs the unit tests. Part of the [CI workflow](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/actions/workflows/ci.yml) on every push and pull request to `main`. |
+| Unit tests           | ✅ On  | [Vitest](https://vitest.dev) runs the unit tests. Part of the [CI workflow](https://github.com/dpuse/dpuse-tool-papaparse-csv-reader/actions/workflows/ci.yml) on every push and pull request to `main`. |
 | Property-based tests | ❌ Off | [fast-check](https://fast-check.dev) runs many random inputs per test to find edge cases, alongside the unit tests.                                                                                      |
 | Test coverage        | ✅ On  | [Vitest's V8 coverage](https://vitest.dev/guide/coverage) measures the share of source lines the unit tests run.                                                                                         |
 
@@ -113,7 +113,7 @@ This section is updated each time `npm run document` is run. Settings come from 
 
 | Check         | Status | What it does                                                                                                                                                                                                                                                                                                                     |
 | :------------ | :----- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Linting       | ✅ On  | [ESLint](https://eslint.org) checks the code for errors and style problems, and the [TypeScript](https://www.typescriptlang.org/) compiler type-checks the whole project. Part of the [CI workflow](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/actions/workflows/ci.yml) on every push and pull request to `main`. |
+| Linting       | ✅ On  | [ESLint](https://eslint.org) checks the code for errors and style problems, and the [TypeScript](https://www.typescriptlang.org/) compiler type-checks the whole project. Part of the [CI workflow](https://github.com/dpuse/dpuse-tool-papaparse-csv-reader/actions/workflows/ci.yml) on every push and pull request to `main`. |
 | Code analysis | ✅ On  | [SonarCloud](https://sonarcloud.io) checks every push for bugs, code smells and vulnerabilities.                                                                                                                                                                                                                                 |
 
 ### Security Analysis
@@ -128,14 +128,14 @@ This section is updated each time `npm run document` is run. Settings come from 
 
 | Check               | Status | What it does                                                                                                                                                                                                                                                                                                                           |
 | :------------------ | :----- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vulnerability audit | ✅ On  | [npm audit](https://docs.npmjs.com/cli/commands/npm-audit) fails when a shipped dependency has any known vulnerability, or a development dependency has a high or critical one. Part of the [CI workflow](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/actions/workflows/ci.yml) on every push and pull request to `main`. |
+| Vulnerability audit | ✅ On  | [npm audit](https://docs.npmjs.com/cli/commands/npm-audit) fails when a shipped dependency has any known vulnerability, or a development dependency has a high or critical one. Part of the [CI workflow](https://github.com/dpuse/dpuse-tool-papaparse-csv-reader/actions/workflows/ci.yml) on every push and pull request to `main`. |
 | Supply chain risk   | ✅ On  | [Socket.dev](https://socket.dev) flags malicious packages, typosquatting and suspicious behaviour that may not yet have a CVE.                                                                                                                                                                                                         |
 | Security alerts     | ❌ Off | [GitHub Dependabot](https://docs.github.com/en/code-security/dependabot) alerts when a dependency has a known vulnerability, using the GitHub Advisory Database.                                                                                                                                                                       |
 | Dependency updates  | ❌ Off | [GitHub Dependabot](https://docs.github.com/en/code-security/dependabot) can open pull requests for new and vulnerable dependency versions. Dependencies are updated by hand with `npm run check` instead.                                                                                                                             |
 
 ### OpenSSF 🚧
 
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/dpuse/dpuse-tool-papaparse-csv-parser/badge)](https://scorecard.dev/viewer/?uri=github.com/dpuse/dpuse-tool-papaparse-csv-parser)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/dpuse/dpuse-tool-papaparse-csv-reader/badge)](https://scorecard.dev/viewer/?uri=github.com/dpuse/dpuse-tool-papaparse-csv-reader)
 
 This project is working towards the [OpenSSF Best Practices](https://www.bestpractices.dev) Passing badge, a self-certification covering security policy, vulnerability reporting, build processes, code quality, and more. Currently the [OpenSSF Scorecard](https://scorecard.dev) provides an independent automated assessment of the project's security practices and is an ongoing area of improvement.
 
@@ -151,7 +151,7 @@ Please do not open public GitHub issues for security vulnerabilities. See [SECUR
 
 This repository is maintained solely by its owner and does not, at present, accept external contributions.
 
-For security vulnerabilities, see [Reporting Vulnerabilities](#reporting-vulnerabilities). For bugs, inconsistencies, or other feedback, [open a GitHub issue](https://github.com/dpuse/dpuse-tool-papaparse-csv-parser/issues) — feedback is read, but responses and fixes are at the maintainer's discretion.
+For security vulnerabilities, see [Reporting Vulnerabilities](#reporting-vulnerabilities). For bugs, inconsistencies, or other feedback, [open a GitHub issue](https://github.com/dpuse/dpuse-tool-papaparse-csv-reader/issues) — feedback is read, but responses and fixes are at the maintainer's discretion.
 
 ## License
 
